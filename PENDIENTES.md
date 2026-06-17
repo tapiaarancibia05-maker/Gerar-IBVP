@@ -28,4 +28,4 @@
 |-------|-------|
 | 2026-06-15 | Carpeta de trabajo Gerar creada |
 | 2026-06-16 | Acceso cPanel OK; diagnóstico Brizy/Brizy Pro; backup FTP + repo GitHub |
-| 2026-06-17 | Parche Brizy validado en lab AWS; guía producción `FIX_BRIZY_PRODUCCION.md` (aplicación en HostGator **pospuesta**) |
+| 2026-06-17 | **v1.2** — lab Brizy OK, guía producción, dump BD lab local, EC2 apagado, push GitHub |
