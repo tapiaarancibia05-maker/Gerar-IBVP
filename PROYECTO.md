@@ -49,7 +49,7 @@ Ver `src/mockup/README.md`
 
 | Campo | Valor |
 |-------|-------|
-| Remoto Git | https://github.com/critapiaa-beep/Gerar-IBVP *(crear)* |
+| Remoto Git | https://github.com/critapiaa-beep/Gerar-IBVP |
 | Rama principal | `main` |
 
 ## Referencias
