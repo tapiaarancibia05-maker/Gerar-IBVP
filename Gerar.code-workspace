@@ -1,0 +1,15 @@
+{
+  "folders": [
+    {
+      "name": "Gerar",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/.venv": true,
+      "**/node_modules": true
+    }
+  }
+}

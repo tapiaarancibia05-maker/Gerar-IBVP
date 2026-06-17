@@ -1,0 +1,33 @@
+# Dependencias
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Entorno y secretos
+.env
+.env.local
+.env.*.local
+*.pem
+secrets.json
+credentials.json
+credentials.local.json
+
+# Backup completo WordPress (solo local; no subir a GitHub)
+backups/*-wordpress/
+backups/*.zip
+backups/*.tar.gz
+wp-config.php
+error_log
+
+# Build / IDE
+.next/
+dist/
+build/
+.idea/
+*.log
+
+# OS
+Thumbs.db
+.DS_Store
