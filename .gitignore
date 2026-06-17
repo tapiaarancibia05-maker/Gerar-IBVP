@@ -13,12 +13,19 @@ __pycache__/
 secrets.json
 credentials.json
 credentials.local.json
+backups/cpanel-api-response.json
 
 # Backup completo WordPress (solo local; no subir a GitHub)
 backups/*-wordpress/
+backups/wp-config-production.php
+backups/production-dump.sql*
+backups/lab-*.sql
+backups/*.sql
 backups/*.zip
 backups/*.tar.gz
 wp-config.php
+wp-config-lab.php
+deploy/aws/created/
 error_log
 
 # Build / IDE

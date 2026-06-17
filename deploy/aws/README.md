@@ -1,0 +1,92 @@
+# Laboratorio WordPress IBVP en AWS
+
+Ambiente de prueba aislado (cuenta estudiante `cristian`, región `us-east-1`) para reproducir y corregir el error 500 de Brizy sin tocar producción en HostGator.
+
+## Recursos creados
+
+| Recurso | Valor |
+|---------|-------|
+| EC2 | `i-0bc088849c36284cf` (`t3.small`, Ubuntu 24.04) |
+| IP pública | **http://98.81.14.242** |
+| Security group | `sg-0ef053762d0ab095a` (22, 80, 443) |
+| Key pair | `gerar-ibvp-lab` → `created/gerar-ibvp-lab.pem` |
+| Metadata | `created/compute-us-east-1.json` |
+
+## Stack en el servidor
+
+- Apache 2.4 + PHP 8.3 + MariaDB 10.11
+- WordPress core (wordpress.org latest) + `wp-content` del backup FTP local
+- Base de datos vacía: `gerar_wp` / usuario `gerar_wp`
+- Contraseña BD lab: ver `wp-config-lab.php` local (no commitear) o variable `GERAR_DB_PASS` en bootstrap
+
+## Scripts
+
+```powershell
+cd deploy\aws
+
+# 1) Crear EC2 (idempotente: reutiliza instancia si ya existe)
+powershell -ExecutionPolicy Bypass -File .\create-wordpress-lab.ps1
+
+# 2) Bootstrap LAMP + subir archivos WordPress
+powershell -ExecutionPolicy Bypass -File .\deploy-wordpress-lab.ps1
+```
+
+## SSH
+
+```bash
+ssh -i deploy/aws/created/gerar-ibvp-lab.pem ubuntu@98.81.14.242
+```
+
+Credenciales MariaDB en el servidor: `/root/gerar-lab.env`
+
+## Sincronizar base de datos desde producción
+
+Copia la BD actual de HostGator al lab (autoriza IP del EC2 en MySQL remoto vía cPanel y hace `mysqldump` desde el servidor):
+
+```powershell
+python scripts/fetch-wp-config-ftp.py   # si no existe backups/wp-config-production.php
+python scripts/sync-production-db-to-lab.py
+```
+
+Tras importar, el lab debe mostrar el mismo contenido que producción (con URLs apuntando a la IP del lab).
+
+## Importar base de datos (manual alternativo)
+
+1. En **cPanel HostGator** → phpMyAdmin → base `iglesi22_prod_ibvalparaiso`
+2. Exportar → SQL (comprimido si es grande)
+3. Subir al EC2:
+   ```bash
+   scp -i deploy/aws/created/gerar-ibvp-lab.pem dump.sql.gz ubuntu@98.81.14.242:/tmp/
+   ```
+4. Importar en el lab:
+   ```bash
+   ssh -i deploy/aws/created/gerar-ibvp-lab.pem ubuntu@98.81.14.242
+   gunzip -c /tmp/dump.sql.gz | sudo mysql gerar_wp
+   ```
+5. Ajustar URLs (si el dump trae dominio de producción):
+   ```bash
+   sudo mysql gerar_wp -e "UPDATE ibv_options SET option_value='http://98.81.14.242' WHERE option_name IN ('siteurl','home');"
+   ```
+   O usar WP-CLI / plugin Better Search Replace si hace falta en posts.
+
+Tras importar, el sitio debería cargar con el mismo error Brizy que producción, listo para probar actualización de Brizy Pro.
+
+## Coste y apagado
+
+Para evitar cargos cuando no se use:
+
+```powershell
+aws ec2 stop-instances --instance-ids i-0bc088849c36284cf --profile cristian --region us-east-1
+```
+
+Para eliminar todo (EIP, volumen, instancia): terminar la instancia desde consola AWS o CLI y liberar la IP elástica si aplica.
+
+## Estado actual (2026-06-17)
+
+- [x] EC2 + SG + key + EIP
+- [x] LAMP instalado
+- [x] WordPress core + wp-content (Brizy presente)
+- [x] wp-config.php apuntando al lab
+- [x] Import SQL desde HostGator (sync-production-db-to-lab.py)
+- [x] Permalinks / .htaccess
+- [ ] Verificar páginas internas y fix Brizy Pro en lab

@@ -35,10 +35,12 @@ Las páginas construidas con Brizy entran en modo `compile`/`preview` y el Pro f
 ## Reparación propuesta (orden)
 
 1. **Backup completo** (archivos + BD) — ver `backups/README.md`
-2. Actualizar **Brizy Pro** a versión compatible con Brizy 2.7.x (cPanel / wp-admin)
-3. Si falla: renombrar `wp-content/plugins/brizy-pro` → `brizy-pro.disabled` (prueba)
-4. Corregir menú «En qué creemos» → slug real (`/distintivos/` u otra página)
-5. Eliminar `readme.html` público
+2. **Parche validado en lab AWS** — guía paso a paso: `docs/FIX_BRIZY_PRODUCCION.md`  
+   Script: `deploy/production/patch-brizy-ibvp.php`
+3. Actualizar **Brizy Pro** a versión compatible con Brizy 2.7.x (cuando tengas el ZIP de licencia)
+4. Si falla: renombrar `wp-content/plugins/brizy-pro` → `brizy-pro.disabled` (solo emergencia)
+5. Corregir menú «En qué creemos» → slug real (`/distintivos/` u otra página)
+6. Eliminar `readme.html` público
 
 ## Rollback
 
