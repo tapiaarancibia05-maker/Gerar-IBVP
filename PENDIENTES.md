@@ -1,13 +1,18 @@
 # Pendientes — Gerar (IBVP)
 
+> **Última actualización:** 2026-06-18 (release v1.3)  
+> **Lab activo:** http://3.238.205.51/
+
+---
+
 ## Para retomar después (producción Brizy)
 
 | # | Prioridad | Tarea | Estado | Notas |
 |---|-----------|-------|--------|-------|
-| 1 | 🔴 Alta | **Aplicar parche Brizy en producción** | ⏸️ Pendiente | Lab OK en http://98.81.14.242/quienes-somos/ — guía: `docs/FIX_BRIZY_PRODUCCION.md` — script: `deploy/production/patch-brizy-ibvp.php` |
+| 1 | 🔴 Alta | **Aplicar parche Brizy en producción** | ⏸️ Pendiente | Lab OK — guía: `docs/FIX_BRIZY_PRODUCCION.md` — script: `deploy/production/patch-brizy-ibvp.php` |
 | 2 | 🔴 Alta | Actualizar Brizy Pro (ZIP licencia) | ⏸️ Después del #1 | Fix definitivo; requiere descarga desde cuenta Brizy |
 
-**Al retomar:** backup → subir `patch-brizy-ibvp.php` → Terminal cPanel → verificar `/quienes-somos/` y `/distintivos/`.
+**Al retomar producción:** backup → subir `patch-brizy-ibvp.php` → Terminal cPanel → verificar `/quienes-somos/` y `/distintivos/`.
 
 ---
 
@@ -15,12 +20,40 @@
 
 | # | Prioridad | Tarea | Estado |
 |---|-----------|-------|--------|
-| 3 | 🟡 Media | Decidir estrategia largo plazo: mantener WP / sitio nuevo | [ ] |
-| 4 | 🟡 Media | Recopilar URLs redes (YouTube, Facebook, Instagram) | [ ] |
-| 5 | 🟡 Media | Exportar contenido de páginas caídas (backup o WXR) | [ ] |
-| 6 | 🟡 Media | Wireframe: Home, Quiénes somos, Doctrina, Sermones, Contacto | [ ] |
-| 7 | 🟢 Baja | Corregir textos (tildes, copyright 2026) | [ ] |
-| 8 | 🟢 Baja | Inicializar Git + GitHub | [x] 2026-06-16 |
+| 3 | 🔴 Alta | **Configurar envío del formulario CONTACTAR** (`/distintivos/`) | [ ] |
+| 4 | 🟡 Media | Decidir estrategia largo plazo: mantener WP / sitio nuevo | [ ] |
+| 5 | 🟡 Media | Recopilar URLs redes (YouTube, Facebook, Instagram) | [ ] |
+| 6 | 🟡 Media | Exportar contenido de páginas caídas (backup o WXR) | [ ] |
+| 7 | 🟡 Media | Wireframe: Home, Quiénes somos, Doctrina, Sermones, Contacto | [ ] |
+| 8 | 🟢 Baja | Corregir textos (tildes, copyright 2026) | [ ] |
+| 9 | 🟢 Baja | Inicializar Git + GitHub | [x] 2026-06-16 |
+
+### Detalle — Formulario CONTACTAR (pendiente #3)
+
+El botón **CONTACTAR** en `/distintivos/` envía datos vía Brizy a:
+
+`wp-admin/admin-ajax.php?action=brizy_submit_form` (form ID: `bMqnwaRe8URe`).
+
+**Hoy en el lab no llega a ningún correo:** el proyecto Brizy activo no tiene integraciones de formulario configuradas (`forms: 0` en meta del proyecto).
+
+**Al configurar en Brizy (Editor → Formularios → integración «WordPress»):**
+
+| Destino sugerido | Correo |
+|------------------|--------|
+| Institucional (footer del sitio) | `iglesiabiblicavalpo@gmail.com` |
+| Referencia formularios antiguos | `jpsepulvedaf@gmail.com` |
+| Admin WordPress lab (solo pruebas) | `rodrigoavilaleal@gmail.com` |
+
+**Pasos recomendados:**
+
+1. Brizy → proyecto → formulario `bMqnwaRe8URe` → integración **WordPress** → `emailTo` = correo elegido.
+2. Probar envío en lab y confirmar recepción (revisar spam; en EC2 puede fallar `wp_mail` sin SMTP).
+3. Si hace falta, plugin SMTP (ej. WP Mail SMTP) o integración SMTP de Brizy Pro.
+4. Repetir configuración en **producción** al aplicar parche #1.
+
+**Campos del formulario:** Nombre y Apellido, Correo Electrónico, Teléfono o Celular, Comentarios (todos obligatorios).
+
+---
 
 ## Hecho
 
@@ -29,3 +62,4 @@
 | 2026-06-15 | Carpeta de trabajo Gerar creada |
 | 2026-06-16 | Acceso cPanel OK; diagnóstico Brizy/Brizy Pro; backup FTP + repo GitHub |
 | 2026-06-17 | **v1.2** — lab Brizy OK, guía producción, dump BD lab local, EC2 apagado, push GitHub |
+| 2026-06-18 | **v1.3** — mu-plugins IBVP, `/distintivos/` restaurado (grilla + contacto), textos ES hero/contacto, PDFs y shortcodes, posts demo a papelera, cabecera contextual, documentación formulario |

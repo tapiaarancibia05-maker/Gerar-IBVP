@@ -7,7 +7,7 @@ Ambiente de prueba aislado (cuenta estudiante `cristian`, región `us-east-1`) p
 | Recurso | Valor |
 |---------|-------|
 | EC2 | `i-0bc088849c36284cf` (`t3.small`, Ubuntu 24.04) |
-| IP pública | **http://98.81.14.242** |
+| IP pública | **http://3.238.205.51** (cambia al reiniciar EC2; ver `created/compute-us-east-1.json`) |
 | Security group | `sg-0ef053762d0ab095a` (22, 80, 443) |
 | Key pair | `gerar-ibvp-lab` → `created/gerar-ibvp-lab.pem` |
 | Metadata | `created/compute-us-east-1.json` |
@@ -34,8 +34,19 @@ powershell -ExecutionPolicy Bypass -File .\deploy-wordpress-lab.ps1
 ## SSH
 
 ```bash
-ssh -i deploy/aws/created/gerar-ibvp-lab.pem ubuntu@98.81.14.242
+ssh -i deploy/aws/created/gerar-ibvp-lab.pem ubuntu@3.238.205.51
 ```
+
+### Tras apagar/encender EC2
+
+La IP pública cambia. Actualizar URLs en WordPress:
+
+```bash
+# En el servidor (pasar la IP nueva como argumento)
+sudo bash /tmp/fix-lab-site-url.sh 3.226.255.54
+```
+
+Script local: `deploy/aws/fix-lab-site-url.sh` (subir por `scp` si hace falta).
 
 Credenciales MariaDB en el servidor: `/root/gerar-lab.env`
 
@@ -70,6 +81,19 @@ Tras importar, el lab debe mostrar el mismo contenido que producción (con URLs 
    O usar WP-CLI / plugin Better Search Replace si hace falta en posts.
 
 Tras importar, el sitio debería cargar con el mismo error Brizy que producción, listo para probar actualización de Brizy Pro.
+
+## Cabecera nativa en páginas Brizy
+
+Las páginas con plantilla Brizy en blanco no incluyen el header de Nivaro (logo, nombre y menú). El mu-plugin `deploy/wordpress/mu-plugins/ibvp-site-header.php` lo restaura con HTML/CSS nativo.
+
+Instalar o actualizar en el lab:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy\aws\install-ibvp-header.ps1
+# o: bash deploy/aws/install-ibvp-header.sh 3.238.205.51
+```
+
+Menú: «¿Quienes Somos?» → `/quienes-somos/`, «¿En Que Creemos?» → `/distintivos/`.
 
 ## Coste y apagado
 

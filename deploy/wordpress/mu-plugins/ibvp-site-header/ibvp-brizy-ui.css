@@ -1,0 +1,85 @@
+/* Paginación de loops Brizy — legible pero integrada al fondo claro */
+.brz .brz-posts__pagination ul.page-numbers {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 0.45rem;
+	list-style: none;
+	margin: 1.5rem 0 0;
+	padding: 0;
+}
+
+.brz .brz-posts__pagination ul.page-numbers li {
+	margin: 0;
+}
+
+.brz .brz-posts__pagination ul.page-numbers .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.35rem;
+	min-height: 2.35rem;
+	padding: 0.3rem 0.75rem;
+	color: rgba(45, 82, 102, 0.88) !important;
+	background-color: rgba(255, 255, 255, 0.72) !important;
+	border: 1px solid rgba(61, 98, 120, 0.2) !important;
+	border-radius: 6px;
+	font-weight: 500;
+	line-height: 1.2;
+	text-decoration: none !important;
+	box-shadow: 0 1px 2px rgba(41, 74, 90, 0.06);
+	backdrop-filter: blur(4px);
+	transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.brz .brz-posts__pagination ul.page-numbers a.page-numbers:hover,
+.brz .brz-posts__pagination ul.page-numbers a.page-numbers:focus-visible {
+	color: rgba(36, 68, 86, 0.95) !important;
+	background-color: rgba(255, 255, 255, 0.95) !important;
+	border-color: rgba(61, 98, 120, 0.35) !important;
+	box-shadow: 0 2px 6px rgba(41, 74, 90, 0.1);
+}
+
+.brz .brz-posts__pagination ul.page-numbers .page-numbers.current,
+.brz .brz-posts__pagination ul.page-numbers span.page-numbers.current {
+	color: rgba(36, 68, 86, 1) !important;
+	background-color: rgba(255, 255, 255, 0.98) !important;
+	border-color: rgba(74, 128, 145, 0.45) !important;
+	opacity: 1 !important;
+	font-weight: 600;
+	box-shadow: 0 2px 8px rgba(41, 74, 90, 0.12);
+}
+
+.brz .brz-posts__pagination ul.page-numbers .page-numbers.dots {
+	min-width: auto;
+	padding-inline: 0.35rem;
+	color: rgba(45, 82, 102, 0.7) !important;
+	background: transparent !important;
+	border-color: transparent !important;
+	box-shadow: none;
+	font-weight: 600;
+}
+
+/* Subtítulo hero — /distintivos/ (solo el párrafo, no el título) */
+body.page-id-5673 [data-brz-custom-id="fKKw1OK8rb7O"] .brz-wrapper:has([data-brz-custom-id="pvpDMOTyADfP"]) {
+	display: flex !important;
+	justify-content: center !important;
+	width: 100% !important;
+	max-width: 48rem !important;
+	margin-inline: auto !important;
+}
+
+body.page-id-5673 [data-brz-custom-id="pvpDMOTyADfP"] {
+	width: 100% !important;
+	text-align: center !important;
+}
+
+body.page-id-5673 [data-brz-custom-id="pvpDMOTyADfP"] p {
+	text-align: center !important;
+	margin-inline: auto;
+}
+
+body.page-id-5673 [data-brz-custom-id="pvpDMOTyADfP"] em {
+	font-style: italic;
+}
