@@ -86,6 +86,8 @@ Paquete **v1.4** listo para HostGator cuando se autorice el despliegue:
 
 `patch-brizy-ibvp.php` actualizado: **no** recompila página 5673 con `savePost()`; incluye página 5711 (artículos).
 
+**Informe antes/después:** `docs/INFORME_ANTES_DESPUES_IBVP.md`
+
 ---
 
 ## Sesión 2026-06-17 / 2026-06-18 — Release v1.3 (lab AWS)
