@@ -1,0 +1,19 @@
+.brz .brz-forms2__messages--visible {
+	display: block;
+	margin-top: 0.75rem;
+}
+
+.brz .brz-forms2__message--error {
+	color: #b42318;
+	font-size: 0.95rem;
+	line-height: 1.4;
+}
+
+.brz .brz-forms2__item--error .brz-forms2__field-label {
+	color: #b42318;
+}
+
+.brz form[data-ibvp-contact-form] .brz-btn-submit:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+}

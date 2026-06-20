@@ -132,6 +132,78 @@ body.ibvp-has-site-header {
 	font-weight: 600;
 }
 
+.ibvp-header__menu-item--has-submenu {
+	position: relative;
+}
+
+.ibvp-header__submenu-toggle {
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	font: inherit;
+}
+
+.ibvp-header__submenu-chevron {
+	flex: 0 0 auto;
+	transition: transform 0.2s ease;
+}
+
+.ibvp-header__menu-item--has-submenu.is-open .ibvp-header__submenu-chevron,
+.ibvp-header__menu-item--has-submenu:hover .ibvp-header__submenu-chevron,
+.ibvp-header__menu-item--has-submenu:focus-within .ibvp-header__submenu-chevron {
+	transform: rotate(180deg);
+}
+
+.ibvp-header__submenu {
+	display: none;
+	position: absolute;
+	top: calc(100% + 0.35rem);
+	right: 0;
+	min-width: 11.5rem;
+	margin: 0;
+	padding: 0.35rem 0;
+	list-style: none;
+	background: var(--ibvp-header-bg);
+	border: 1px solid rgba(26, 66, 98, 0.1);
+	border-radius: 0.5rem;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+}
+
+.ibvp-header__menu-item--has-submenu.is-open .ibvp-header__submenu,
+.ibvp-header__menu-item--has-submenu:hover .ibvp-header__submenu,
+.ibvp-header__menu-item--has-submenu:focus-within .ibvp-header__submenu {
+	display: block;
+}
+
+.ibvp-header__submenu-link {
+	display: block;
+	padding: 0.65rem 1rem;
+	color: #121511;
+	font-size: 0.95rem;
+	font-weight: 500;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.ibvp-header__submenu-link:hover,
+.ibvp-header__submenu-link:focus-visible {
+	color: var(--ibvp-header-text);
+	background: rgba(26, 66, 98, 0.05);
+	text-decoration: none;
+}
+
+.ibvp-header__submenu-link[aria-current="page"] {
+	color: var(--ibvp-header-text);
+	font-weight: 600;
+	background: rgba(26, 66, 98, 0.06);
+}
+
+.ibvp-header__menu-item--has-submenu.is-active > .ibvp-header__submenu-toggle {
+	color: var(--ibvp-header-text);
+	font-weight: 600;
+}
+
 /* Brizy: la primera sección tenía margen negativo para solaparse con un header anterior */
 body.ibvp-has-site-header.brz .brz-root__container > .brz-section:first-child {
 	margin-top: 0 !important;
@@ -190,6 +262,33 @@ body.single-post.brz .brz-root__container > .brz-section:first-child {
 	.ibvp-header__link {
 		display: block;
 		padding: 0.85rem 1.25rem;
+		white-space: normal;
+	}
+
+	.ibvp-header__submenu-toggle {
+		width: 100%;
+		justify-content: space-between;
+		text-align: left;
+	}
+
+	.ibvp-header__submenu {
+		position: static;
+		display: none;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		background: rgba(26, 66, 98, 0.03);
+	}
+
+	.ibvp-header__menu-item--has-submenu.is-open .ibvp-header__submenu {
+		display: block;
+	}
+
+	.ibvp-header__submenu-link {
+		padding: 0.75rem 1.25rem 0.75rem 2rem;
 		white-space: normal;
 	}
 

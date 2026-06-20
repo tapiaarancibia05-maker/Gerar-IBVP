@@ -1,7 +1,7 @@
 # Pendientes — Gerar (IBVP)
 
-> **Última actualización:** 2026-06-18 (release v1.3)  
-> **Lab activo:** http://3.238.205.51/
+> **Última actualización:** 2026-06-03 (release v1.4)  
+> **Lab activo:** http://3.236.144.229/
 
 ---
 
@@ -63,3 +63,4 @@ El botón **CONTACTAR** en `/distintivos/` envía datos vía Brizy a:
 | 2026-06-16 | Acceso cPanel OK; diagnóstico Brizy/Brizy Pro; backup FTP + repo GitHub |
 | 2026-06-17 | **v1.2** — lab Brizy OK, guía producción, dump BD lab local, EC2 apagado, push GitHub |
 | 2026-06-18 | **v1.3** — mu-plugins IBVP, `/distintivos/` restaurado (grilla + contacto), textos ES hero/contacto, PDFs y shortcodes, posts demo a papelera, cabecera contextual, documentación formulario |
+| 2026-06-03 | **v1.4** — listados `/distintivos/`, `/articulos/`, `/sermones/` corregidos; layout HTML Brizy normalizado; sin autor en tarjetas; paginación; respaldo BD lab + tag Git `v1.4` |

@@ -1,7 +1,7 @@
 # Bitácora — Proyecto Gerar (IBVP)
 
 > **Sitio:** Iglesia Bíblica de Valparaíso  
-> **Lab AWS:** http://3.238.205.51/  
+> **Lab AWS:** http://3.236.144.229/  
 > **Repo:** https://github.com/critapiaa-beep/Gerar-IBVP  
 > **Relacionado:** `PENDIENTES.md`, `docs/FIX_BRIZY_PRODUCCION.md`
 
@@ -10,6 +10,67 @@
 ## Objetivo de esta bitácora
 
 Registrar cambios técnicos, decisiones y validaciones del laboratorio WordPress/Brizy para restaurar y mejorar el sitio IBVP sin perder trazabilidad.
+
+---
+
+## Sesión 2026-06-03 — Release v1.4 (lab AWS — listados y layout Brizy)
+
+### Resumen
+
+Corrección integral de listados de posts en `/distintivos/`, `/articulos/` y `/sermones/`: tarjetas unificadas (imagen B/N, título morado, fecha, extracto), eliminación de autor «Rodrigo Ávila», paginación centrada, reparación de HTML roto que desorganizaba la grilla y afectaba secciones Reuniones/Ubicación/Contáctenos. Respaldo de cierre con BD lab y tag Git `v1.4`.
+
+| Cambio | Evidencia | Impacto | Estado |
+|--------|-----------|---------|--------|
+| Normalización cierres `</div>` en filas de posts | `ibvp-brizy-downloads.php` v1.5.10 — `normalize_posts_row_column_closes()` | Columna texto como hermana de imagen (~259px + ~821px); corrige 3 o 7+ cierres erróneos | validado |
+| Eliminación reparación errónea por request | Mismo archivo — ya no se quita `</div>` en distintivos al quitar autor | Evita degradación progresiva del HTML en cada visita | validado |
+| Tarjetas distintivos sin autor | `remove_distintivos_author_blocks()` + IDs avatar/autor | Sin barra gris «Rodrigo Ávila» en `/distintivos/` y artículos relacionados | validado |
+| Tarjetas `/articulos/` estilo distintivos | `data-ibvp-archive-list="articulos"`, CSS B/N, `strip_author` | Listado coherente con distintivos; paginación 1–4 | validado |
+| Paginación bajo el listado | `normalize_posts_pagination()` + CSS `ibvp-brizy-ui.css` v1.5.3 | Números de página centrados tras último ítem | validado |
+| Quitado degradado `::after` en imágenes | `ibvp-brizy-ui.css` | Sin cajas negras en miniaturas ni secciones footer mal anidadas | validado |
+| Miniaturas YouTube sermones | `ibvp-youtube-sermons.php` v1.1.1 — `youtube_thumbnail_available()` | Videos sin `maxresdefault` usan `hqdefault` (ej. Kerrville, Jonás) | validado |
+| Formularios CONTACTAR | `configure-ibvp-contact-forms.php` vía `install-ibvp-mu-plugins.ps1` | 4 formularios → `tapia.arancibia05@gmail.com` en lab | validado |
+| Auditoría lab | `docs/AUDITORIA_LAB_IBVP.md` | 23 páginas HTTP 200; inventario de pendientes contenido/PDF | aplicado |
+
+### Problema crítico resuelto — `/distintivos/` desorganizado
+
+**Síntomas:** un solo artículo con texto muy estrecho; paginación ausente o mal ubicada; rectángulos negros con degradado en Reuniones, Ubicación y Contáctenos.
+
+**Causa raíz:** `repair_posts_row_after_author_strip()` eliminaba un `</div>` en **cada request** al procesar listados de distintivos. La columna de contenido (`vn66C67TnOam`) quedaba anidada dentro de la columna imagen (`tjob3zHqOh8_`), comprimiendo el texto. El HTML mal cerrado arrastraba el footer dentro del widget de posts; el CSS `::after` con degradado se aplicaba a imágenes fuera de contexto.
+
+**Solución:**
+
+1. Reemplazar la reparación por `normalize_posts_row_column_closes()`: exactamente **4** cierres `</div>` tras `</picture>` y antes de la columna de contenido.
+2. Añadir `content_column_id` en configs (`vn66C67TnOam` distintivos, `m9E8Jrc9mck0` artículos).
+3. Subir `DISTINTIVOS_POSTS_VERSION` y `ARCHIVE_POSTS_VERSION` a **8**.
+4. Eliminar regla `::after` de autor en listados.
+
+**Verificación DOM (lab):** 5 ítems; columnas imagen 259px + contenido 821px; `contentInRow: true`; paginación 1–3; sin degradado en `::after`.
+
+### Archivos principales modificados
+
+```
+deploy/wordpress/mu-plugins/ibvp-brizy-downloads.php   # v1.5.10
+deploy/wordpress/mu-plugins/ibvp-youtube-sermons.php   # v1.1.1 (nuevo)
+deploy/wordpress/mu-plugins/ibvp-site-header.php         # v1.2.0
+deploy/wordpress/mu-plugins/ibvp-latest-articles.php   # v1.1.2 (nuevo)
+deploy/wordpress/mu-plugins/ibvp-contact-forms.php     # v1.2.1 (nuevo)
+deploy/wordpress/mu-plugins/ibvp-smtp-mail.php         # v1.0.0 (nuevo)
+deploy/wordpress/mu-plugins/ibvp-site-header/ibvp-brizy-ui.css  # v1.5.3
+deploy/aws/install-ibvp-mu-plugins.ps1
+docs/AUDITORIA_LAB_IBVP.md
+```
+
+### Respaldo v1.4
+
+| Recurso | Ubicación |
+|---------|-----------|
+| BD lab | `backups/lab-gerar_wp-2026-06-03.sql` (local, gitignored) |
+| Notas de sesión | `backups/SESSION_2026-06-03_v1.4.md` |
+| Git | tag `v1.4` en `origin/main` |
+
+```powershell
+powershell -File deploy/aws/install-ibvp-mu-plugins.ps1 -LabIp "3.236.144.229"
+```
 
 ---
 
@@ -121,6 +182,7 @@ Backups en servidor: `/tmp/restore-brizy-5673.ser`, `/tmp/restore-compiled-5673.
 
 | Tag | Fecha | Notas |
 |-----|-------|-------|
+| v1.4 | 2026-06-03 | Listados distintivos/artículos/sermones OK, layout HTML normalizado, respaldo BD lab |
 | v1.3 | 2026-06-18 | Mu-plugins IBVP, `/distintivos/` restaurado, textos ES, PDFs, formulario documentado |
 | v1.2 | 2026-06-17 | Lab Brizy OK, parches, guía producción |
 | (inicial) | 2026-06-16 | Mockup, auditoría, script backup FTP |

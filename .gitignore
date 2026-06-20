@@ -26,6 +26,7 @@ backups/*.tar.gz
 wp-config.php
 wp-config-lab.php
 deploy/aws/created/
+deploy/wordpress/mu-plugins/ibvp-smtp-secrets.php
 error_log
 
 # Build / IDE

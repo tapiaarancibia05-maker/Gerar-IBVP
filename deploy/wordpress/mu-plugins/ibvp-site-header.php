@@ -2,7 +2,7 @@
 /**
  * Plugin Name: IBVP Site Header
  * Description: Cabecera nativa y ajustes de UI para páginas Brizy.
- * Version: 1.1.3
+ * Version: 1.2.0
  */
 
 if (!defined('ABSPATH')) {
@@ -10,19 +10,31 @@ if (!defined('ABSPATH')) {
 }
 
 final class IBVP_Site_Header {
-	private const VERSION = '1.1.3';
+	private const VERSION = '1.2.0';
 
 	private static bool $header_rendered = false;
 
 	/** @var array<string, array{label: string, path: string}> */
 	private const SECTION_PAGES = [
 		'quienes-somos' => [
-			'label' => '¿Quienes Somos?',
+			'label' => '¿Quiénes Somos?',
 			'path'  => '/quienes-somos/',
 		],
 		'distintivos' => [
-			'label' => '¿En Que Creemos?',
+			'label' => '¿En Qué Creemos?',
 			'path'  => '/distintivos/',
+		],
+	];
+
+	/** @var array<string, array{label: string, path: string}> */
+	private const RECURSOS_PAGES = [
+		'sermones' => [
+			'label' => 'Sermones',
+			'path'  => '/sermones/',
+		],
+		'articulos' => [
+			'label' => 'Artículos',
+			'path'  => '/articulos/',
 		],
 	];
 
@@ -75,7 +87,21 @@ final class IBVP_Site_Header {
 	}
 
 	private static function needs_article_header(): bool {
-		return is_single() && self::is_brizy_article_post((int) get_queried_object_id());
+		if (!is_single()) {
+			return false;
+		}
+
+		$post_id = (int) get_queried_object_id();
+		if ($post_id <= 0) {
+			return false;
+		}
+
+		if (self::is_brizy_article_post($post_id)) {
+			return true;
+		}
+
+		// Artículos con plantilla Brizy aunque el editor no esté activo en el post.
+		return get_post_type($post_id) === 'post';
 	}
 
 	public static function should_render(): bool {
@@ -122,7 +148,7 @@ final class IBVP_Site_Header {
 			'ibvp-brizy-ui',
 			$base . 'ibvp-brizy-ui.css',
 			[],
-			'1.2.3'
+			'1.4.4'
 		);
 
 		wp_enqueue_script(
@@ -227,16 +253,39 @@ final class IBVP_Site_Header {
 		];
 	}
 
+	private static function recursos_nav_item(): array {
+		$children = [];
+
+		foreach (self::RECURSOS_PAGES as $slug => $page) {
+			$children[] = [
+				'label' => $page['label'],
+				'url'   => home_url($page['path']),
+				'slug'  => $slug,
+			];
+		}
+
+		return [
+			'label'    => 'Recursos',
+			'children' => $children,
+		];
+	}
+
+	private static function is_recursos_child_active(string $slug): bool {
+		return self::current_page_slug() === $slug;
+	}
+
 	private static function nav_items(): array {
 		if (is_single()) {
 			$items = [
 				self::back_nav_item(),
 				self::home_nav_item(),
+				self::recursos_nav_item(),
 			];
 		} elseif (self::is_front_page()) {
 			$items = [
 				self::section_nav_item('quienes-somos'),
 				self::section_nav_item('distintivos'),
+				self::recursos_nav_item(),
 			];
 		} else {
 			$current_slug = self::current_page_slug();
@@ -248,11 +297,21 @@ final class IBVP_Site_Header {
 				}
 				$items[] = self::section_nav_item($slug);
 			}
+
+			$items[] = self::recursos_nav_item();
 		}
 
 		$items = array_values(array_filter($items));
 
 		return apply_filters('ibvp_header_nav_items', $items);
+	}
+
+	private static function render_submenu_chevron(): void {
+		?>
+		<svg class="ibvp-header__submenu-chevron" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+			<path fill="currentColor" d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/>
+		</svg>
+		<?php
 	}
 
 	private static function render_nav_icon(string $icon): void {
@@ -332,10 +391,66 @@ final class IBVP_Site_Header {
 					<ul class="ibvp-header__menu">
 						<?php foreach (self::nav_items() as $item) : ?>
 							<?php
-							$url = (string) ($item['url'] ?? '');
 							$label = (string) ($item['label'] ?? '');
+							$children = $item['children'] ?? null;
+
+							if ($label === '') {
+								continue;
+							}
+
+							if (is_array($children) && $children !== []) {
+								$active_child = false;
+								foreach ($children as $child) {
+									$child_slug = (string) ($child['slug'] ?? '');
+									if ($child_slug !== '' && self::is_recursos_child_active($child_slug)) {
+										$active_child = true;
+										break;
+									}
+								}
+								?>
+								<li class="ibvp-header__menu-item ibvp-header__menu-item--has-submenu<?php echo $active_child ? ' is-active' : ''; ?>">
+									<button
+										type="button"
+										class="ibvp-header__link ibvp-header__submenu-toggle"
+										aria-expanded="false"
+										aria-haspopup="true"
+									>
+										<span class="ibvp-header__link-label"><?php echo esc_html($label); ?></span>
+										<?php self::render_submenu_chevron(); ?>
+									</button>
+									<ul class="ibvp-header__submenu" role="menu">
+										<?php foreach ($children as $child) : ?>
+											<?php
+											$child_url = (string) ($child['url'] ?? '');
+											$child_label = (string) ($child['label'] ?? '');
+											$child_slug = (string) ($child['slug'] ?? '');
+											if ($child_label === '' || $child_url === '') {
+												continue;
+											}
+											$child_path = trailingslashit((string) wp_parse_url($child_url, PHP_URL_PATH));
+											$is_current = $child_path === $current_path
+												|| ($child_slug !== '' && self::is_recursos_child_active($child_slug));
+											?>
+											<li class="ibvp-header__submenu-item" role="none">
+												<a
+													class="ibvp-header__submenu-link"
+													href="<?php echo esc_url($child_url); ?>"
+													role="menuitem"
+													<?php echo $is_current ? 'aria-current="page"' : ''; ?>
+												>
+													<?php echo esc_html($child_label); ?>
+												</a>
+											</li>
+										<?php endforeach; ?>
+									</ul>
+								</li>
+								<?php
+								continue;
+							}
+
+							$url = (string) ($item['url'] ?? '');
 							$icon = (string) ($item['icon'] ?? '');
-							if ($label === '' || $url === '') {
+							if ($url === '') {
 								continue;
 							}
 							$item_path = trailingslashit((string) wp_parse_url($url, PHP_URL_PATH));

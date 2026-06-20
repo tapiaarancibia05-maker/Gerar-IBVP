@@ -1,5 +1,13 @@
 # Respaldos — Gerar / IBVP
 
+## Backup cierre v1.4 (2026-06-03)
+
+| Campo | Valor |
+|-------|--------|
+| BD lab AWS | `backups/lab-gerar_wp-2026-06-03.sql` (~74 MB, gitignored) |
+| Código | Git tag `v1.4` → `origin/main` |
+| Notas | `backups/SESSION_2026-06-03_v1.4.md` |
+
 ## Backup pre-reparación (2026-06-17)
 
 | Campo | Valor |

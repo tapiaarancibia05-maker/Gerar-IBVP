@@ -1,4 +1,17 @@
 /* Paginación de loops Brizy — legible pero integrada al fondo claro */
+.brz [data-ibvp-distintivos-list] .brz-posts__pagination,
+.brz [data-ibvp-distintivos-list-row] > .brz-posts__pagination {
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	margin: 1.5rem 0 0;
+}
+
+.brz [data-ibvp-distintivos-list-row] {
+	flex-direction: column !important;
+	align-items: stretch !important;
+}
+
 .brz .brz-posts__pagination ul.page-numbers {
 	display: flex;
 	flex-wrap: wrap;
@@ -82,4 +95,513 @@ body.page-id-5673 [data-brz-custom-id="pvpDMOTyADfP"] p {
 
 body.page-id-5673 [data-brz-custom-id="pvpDMOTyADfP"] em {
 	font-style: italic;
+}
+
+/* Etiqueta autor en listados de distintivos — igual que Últimos Artículos (home) */
+.brz [data-ibvp-distintivos-list] .brz-posts__item .brz-row--inner {
+	align-items: flex-start !important;
+}
+
+.brz [data-ibvp-distintivos-list] .brz-posts__item .brz-row--inner > .brz-columns:first-child {
+	align-self: flex-start !important;
+}
+
+.brz [data-ibvp-distintivos-list] .brz-posts__item .brz-row--inner > .brz-columns:first-child > .brz-column__items {
+	position: relative;
+	padding: 0 !important;
+	overflow: hidden;
+}
+
+.brz [data-ibvp-distintivos-list] .brz-posts__item .brz-row--inner > .brz-columns:first-child > .brz-bg > .brz-bg-color {
+	background: transparent !important;
+	background-image: none !important;
+}
+
+.brz [data-ibvp-distintivos-list] .brz-posts__item .brz-row--inner > .brz-columns:first-child .brz-wrapper:first-child .brz-image {
+	position: relative;
+}
+
+.brz [data-ibvp-distintivos-list] .brz-posts__item .brz-row--inner > .brz-columns:first-child .brz-wrapper:first-child .brz-image .brz-img {
+	filter: grayscale(100%) contrast(1.05);
+}
+
+/* /articulos/ — imágenes B/N sin barra de autor */
+.brz [data-ibvp-archive-list="articulos"] .brz-posts__item .brz-row--inner > .brz-columns:first-child .brz-wrapper:first-child .brz-image .brz-img {
+	filter: grayscale(100%) contrast(1.05);
+}
+
+/* Paginación centrada bajo el listado */
+.brz [data-ibvp-distintivos-list] .brz-posts__pagination,
+.brz [data-ibvp-archive-list="articulos"] .brz-posts__pagination {
+	clear: both;
+	width: 100% !important;
+	flex: 0 0 100% !important;
+	max-width: 100% !important;
+	display: flex !important;
+	justify-content: center !important;
+	margin: 1.5rem auto 0 !important;
+}
+
+.brz [data-ibvp-distintivos-list] .brz-row--inner > .brz-posts__pagination,
+.brz [data-ibvp-archive-list="articulos"] .brz-row--inner > .brz-posts__pagination {
+	order: 99;
+	align-self: stretch;
+}
+
+.brz .ibvp-distintivos-author {
+	position: absolute;
+	right: 0.65rem;
+	bottom: 0.55rem;
+	z-index: 3;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.45rem;
+	font-family: "Noto Serif", serif;
+	font-size: 0.78rem;
+	font-style: italic;
+	color: #fff;
+	opacity: 0.95;
+}
+
+.brz .ibvp-distintivos-author__avatar {
+	width: 28px;
+	height: 28px;
+	border-radius: 999px;
+	object-fit: cover;
+	background: rgba(255, 255, 255, 0.85);
+	flex: 0 0 28px;
+}
+
+.brz .ibvp-distintivos-author__name {
+	color: #fff;
+	white-space: nowrap;
+}
+
+/* Reuniones — tarjetas unificadas (todas las páginas) */
+.brz [data-brz-custom-id="ibvpReunionesRow"] > .brz-row {
+	display: flex;
+	flex-wrap: wrap;
+	max-width: 100%;
+}
+
+.brz .ibvp-reuniones-col--dominical,
+.brz .ibvp-reuniones-col--estudio {
+	flex: 1 1 50% !important;
+	max-width: 50% !important;
+}
+
+.brz .ibvp-reuniones-col--dominical > .brz-bg,
+.brz .ibvp-reuniones-col--estudio > .brz-bg {
+	border: 1px solid rgba(91, 96, 103, 0.33);
+	border-radius: 0;
+}
+
+.brz .ibvp-reuniones-col--dominical > .brz-bg {
+	margin: 0 5px 0 0;
+}
+
+.brz .ibvp-reuniones-col--estudio > .brz-bg {
+	margin: 0 0 0 5px;
+}
+
+.brz .ibvp-reuniones-col--dominical > .brz-bg > .brz-bg-color,
+.brz .ibvp-reuniones-col--estudio > .brz-bg > .brz-bg-color {
+	background-color: rgba(243, 243, 243, 1);
+}
+
+.brz .ibvp-reuniones-col__items {
+	margin: 0;
+	padding: 0;
+	border: 1px solid transparent;
+}
+
+.brz .ibvp-reuniones-col__image-wrap .brz-image {
+	max-width: 100% !important;
+	width: 100% !important;
+	margin-inline: 0 !important;
+}
+
+.brz .ibvp-reuniones-col__image-wrap .brz-picture {
+	padding-top: 44.65%;
+	position: relative;
+}
+
+.brz .ibvp-reuniones-col__image-wrap .brz-img {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: brightness(109%) saturate(13%);
+}
+
+.brz .ibvp-reuniones-col__title,
+.brz .ibvp-reuniones-col__title span {
+	margin: 0;
+	font-family: "DM Serif Text", serif;
+	font-size: 25px;
+	line-height: 1.7;
+	text-align: center;
+	color: rgba(108, 76, 145, 0.98) !important;
+}
+
+.brz .ibvp-reuniones-col__time {
+	margin: 0;
+	font-family: "Noto Serif", serif;
+	font-size: 21px;
+	line-height: 1.9;
+	text-align: center;
+}
+
+@media (max-width: 767px) {
+	.brz .ibvp-reuniones-col--dominical,
+	.brz .ibvp-reuniones-col--estudio {
+		flex: 1 1 100% !important;
+		max-width: 100% !important;
+	}
+
+	.brz .ibvp-reuniones-col--dominical > .brz-bg,
+	.brz .ibvp-reuniones-col--estudio > .brz-bg {
+		margin: 10px 0;
+	}
+}
+
+/* Últimos Sermones / Últimos Artículos — contraste sin tapar el fondo */
+.brz .ibvp-heading-sermons span,
+.brz .ibvp-heading-sermons strong,
+.brz .ibvp-heading-articles span,
+.brz .ibvp-heading-articles strong,
+.brz [data-brz-custom-id="gtw4v7CTwkNS"] span,
+.brz [data-brz-custom-id="gtw4v7CTwkNS"] strong,
+.brz [data-brz-custom-id="yt_sqvKSvQrV"] span,
+.brz [data-brz-custom-id="yt_sqvKSvQrV"] strong,
+.brz [data-brz-custom-id="qANUWq_9obBX"] span,
+.brz [data-brz-custom-id="qANUWq_9obBX"] strong,
+.brz [data-brz-custom-id="uufYFoPLjCmN"] span,
+.brz [data-brz-custom-id="uufYFoPLjCmN"] strong,
+.brz [data-brz-custom-id="nh967PyjduzB"] span,
+.brz [data-brz-custom-id="nh967PyjduzB"] strong,
+.brz [data-brz-custom-id="onshQGPMBlxT"] span,
+.brz [data-brz-custom-id="onshQGPMBlxT"] strong,
+.brz [data-brz-custom-id="tEYKuPs4IVeS"] span,
+.brz [data-brz-custom-id="tEYKuPs4IVeS"] strong,
+.brz [data-brz-custom-id="s3JwhY4qCZFw"] span,
+.brz [data-brz-custom-id="s3JwhY4qCZFw"] strong,
+.brz [data-brz-custom-id="d3d1BbGPBbzB"] span,
+.brz [data-brz-custom-id="d3d1BbGPBbzB"] strong,
+.brz [data-brz-custom-id="vdqr2LBwVL7V"] span,
+.brz [data-brz-custom-id="vdqr2LBwVL7V"] strong,
+.brz [data-brz-custom-id="zCi2gYCSMLQ7"] span,
+.brz [data-brz-custom-id="zCi2gYCSMLQ7"] strong {
+	color: rgb(26, 66, 98) !important;
+	opacity: 1 !important;
+	text-shadow:
+		0 0 10px rgba(255, 255, 255, 0.85),
+		0 1px 3px rgba(255, 255, 255, 0.75);
+}
+
+/* Últimos Sermones — tarjetas YouTube */
+.brz [data-brz-custom-id="ibvpYoutubeSermons"] {
+	width: 100%;
+	max-width: 100%;
+}
+
+.brz [data-brz-custom-id="ibvpYoutubeSermons"] > .brz-row {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+}
+
+.brz [data-brz-custom-id="ibvpYoutubeSermonsCol"] {
+	flex: 0 0 100% !important;
+	max-width: 100% !important;
+	width: 100% !important;
+}
+
+.brz [data-brz-custom-id="ibvpYoutubeSermonsCol"] > .brz-column__items,
+.brz [data-brz-custom-id="ibvpYoutubeSermonsCol"] .brz-wrapper {
+	width: 100%;
+}
+
+.ibvp-sermon-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.5rem;
+	width: 100%;
+	max-width: 1140px;
+	margin: 1rem auto 0;
+	padding: 0 1.5rem;
+	box-sizing: border-box;
+	justify-items: stretch;
+}
+
+.ibvp-sermon-card {
+	position: relative;
+	border-radius: 22px;
+	overflow: visible;
+	padding: 0.9rem 0.9rem 1.15rem;
+	box-shadow: 0 12px 30px rgba(26, 66, 98, 0.16);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ibvp-sermon-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 18px 36px rgba(26, 66, 98, 0.22);
+}
+
+.ibvp-sermon-card__link {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	color: inherit;
+	text-decoration: none;
+}
+
+.ibvp-sermon-card__badge {
+	position: absolute;
+	top: 0.35rem;
+	right: 0.35rem;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.15rem;
+	height: 2.15rem;
+	border-radius: 999px;
+	background: #fff;
+	color: rgb(26, 66, 98);
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.ibvp-sermon-card__media {
+	position: relative;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	border-radius: 16px;
+	background: rgba(0, 0, 0, 0.2);
+	margin-bottom: 1rem;
+}
+
+.ibvp-sermon-card__thumb {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center center;
+	filter: saturate(1.05) contrast(1.04);
+	transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.ibvp-sermon-card:hover .ibvp-sermon-card__thumb {
+	transform: scale(1.04);
+	filter: saturate(1.12) contrast(1.06);
+}
+
+.ibvp-sermon-card__body {
+	padding: 0 0.4rem 0.2rem;
+}
+
+.ibvp-sermon-card__title {
+	margin: 0;
+	font-family: "DM Serif Text", serif;
+	font-size: clamp(0.95rem, 1.05vw, 1.08rem);
+	line-height: 1.4;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.ibvp-sermon-card__date {
+	margin: 0.7rem 0 0;
+	font-family: "Noto Serif", serif;
+	font-size: 0.84rem;
+	font-style: italic;
+	opacity: 0.86;
+}
+
+.ibvp-sermon-card--navy {
+	background: rgb(26, 66, 98);
+	color: #fff;
+}
+
+.ibvp-sermon-card--navy .ibvp-sermon-card__badge {
+	color: rgb(26, 66, 98);
+}
+
+.ibvp-sermon-card--forest {
+	background: rgb(45, 82, 72);
+	color: #fff;
+}
+
+.ibvp-sermon-card--forest .ibvp-sermon-card__badge {
+	color: rgb(45, 82, 72);
+}
+
+.ibvp-sermon-card--mint {
+	background: rgb(184, 230, 225);
+	color: rgb(26, 66, 98);
+}
+
+.ibvp-sermon-card--mint .ibvp-sermon-card__badge {
+	color: rgb(26, 66, 98);
+}
+
+@media (max-width: 991px) {
+	.ibvp-sermon-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		max-width: 760px;
+	}
+}
+
+@media (max-width: 767px) {
+	.ibvp-sermon-grid {
+		grid-template-columns: minmax(0, 420px);
+		justify-content: center;
+		gap: 1.1rem;
+		padding-inline: 1rem;
+	}
+}
+
+/* Últimos Artículos — tarjetas PDF */
+.brz [data-brz-custom-id="ibvpLatestArticles"] {
+	width: 100%;
+	max-width: 100%;
+}
+
+.brz [data-brz-custom-id="ibvpLatestArticles"] > .brz-row {
+	display: flex;
+	justify-content: center;
+	width: 100%;
+}
+
+.brz [data-brz-custom-id="ibvpLatestArticlesCol"] {
+	flex: 0 0 100% !important;
+	max-width: 100% !important;
+	width: 100% !important;
+}
+
+.ibvp-article-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.5rem;
+	width: 100%;
+	max-width: 1140px;
+	margin: 1rem auto 0;
+	padding: 0 1.5rem;
+	box-sizing: border-box;
+}
+
+.ibvp-article-card {
+	background: #fff;
+	border-radius: 6px;
+	overflow: visible;
+	box-shadow: 0 8px 24px rgba(26, 66, 98, 0.12);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ibvp-article-card:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 14px 30px rgba(26, 66, 98, 0.18);
+}
+
+.ibvp-article-card__link {
+	display: block;
+	height: auto;
+	color: inherit;
+	text-decoration: none;
+}
+
+.ibvp-article-card__media {
+	position: relative;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: 6px 6px 0 0;
+}
+
+.ibvp-article-card__thumb {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: grayscale(100%) contrast(1.05);
+	transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.ibvp-article-card:hover .ibvp-article-card__thumb {
+	filter: grayscale(45%) contrast(1.05);
+	transform: scale(1.03);
+}
+
+.ibvp-article-card__overlay {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	padding: 2.4rem 0.9rem 0.85rem;
+	background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(35, 35, 35, 0.88) 68%);
+	color: #fff;
+}
+
+.ibvp-article-card__author {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.45rem;
+	margin-bottom: 0.45rem;
+	font-family: "Noto Serif", serif;
+	font-size: 0.78rem;
+	font-style: italic;
+	opacity: 0.95;
+}
+
+.ibvp-article-card__avatar {
+	width: 28px;
+	height: 28px;
+	border-radius: 999px;
+	object-fit: cover;
+	background: rgba(255, 255, 255, 0.85);
+}
+
+.ibvp-article-card__title {
+	margin: 0;
+	font-family: "DM Serif Text", serif;
+	font-size: clamp(0.95rem, 1.05vw, 1.05rem);
+	line-height: 1.35;
+	font-weight: 700;
+	text-align: center;
+}
+
+.ibvp-article-card__date {
+	display: block;
+	margin: 0.85rem 1rem 0;
+	text-align: right;
+	font-family: "Noto Serif", serif;
+	font-size: 0.84rem;
+	font-style: italic;
+	color: rgba(161, 112, 217, 0.95);
+}
+
+.ibvp-article-card__excerpt {
+	display: block;
+	margin: 0.75rem 1rem 1.1rem;
+	font-family: "Noto Serif", serif;
+	font-size: 0.92rem;
+	line-height: 1.65;
+	color: rgba(45, 82, 102, 0.88);
+}
+
+@media (max-width: 991px) {
+	.ibvp-article-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		max-width: 760px;
+	}
+}
+
+@media (max-width: 767px) {
+	.ibvp-article-grid {
+		grid-template-columns: minmax(0, 420px);
+		justify-content: center;
+		gap: 1.1rem;
+		padding-inline: 1rem;
+	}
 }

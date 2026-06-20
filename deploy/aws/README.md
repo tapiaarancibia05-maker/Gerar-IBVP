@@ -7,7 +7,7 @@ Ambiente de prueba aislado (cuenta estudiante `cristian`, región `us-east-1`) p
 | Recurso | Valor |
 |---------|-------|
 | EC2 | `i-0bc088849c36284cf` (`t3.small`, Ubuntu 24.04) |
-| IP pública | **http://3.238.205.51** (cambia al reiniciar EC2; ver `created/compute-us-east-1.json`) |
+| IP pública | **http://3.236.144.229** (cambia al reiniciar EC2; ver `created/compute-us-east-1.json`) |
 | Security group | `sg-0ef053762d0ab095a` (22, 80, 443) |
 | Key pair | `gerar-ibvp-lab` → `created/gerar-ibvp-lab.pem` |
 | Metadata | `created/compute-us-east-1.json` |
@@ -34,7 +34,7 @@ powershell -ExecutionPolicy Bypass -File .\deploy-wordpress-lab.ps1
 ## SSH
 
 ```bash
-ssh -i deploy/aws/created/gerar-ibvp-lab.pem ubuntu@3.238.205.51
+ssh -i deploy/aws/created/gerar-ibvp-lab.pem ubuntu@3.236.144.229
 ```
 
 ### Tras apagar/encender EC2
