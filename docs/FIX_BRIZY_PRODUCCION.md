@@ -15,7 +15,8 @@ Brizy 2.7 cambió APIs internas; Pro 2.4.36 no las usa bien → **HTTP 500** o, 
 
 1. **Backup completo** (archivos + base de datos) — ver `backups/README.md`
 2. **Ventana de mantenimiento** corta (5–15 min) si es posible
-3. Confirmar que el lab sigue OK: http://98.81.14.242/quienes-somos/
+3. Confirmar que el lab sigue OK: http://3.236.144.229/quienes-somos/
+4. Paquete v1.4 preparado: `docs/DESPLIEGUE_PRODUCCION.md` y `deploy/production/release-v1.4.zip`
 
 ## Estrategia recomendada (dos fases)
 
@@ -62,7 +63,8 @@ El script:
 - Parchea `brizy-pro/main.php` y `content/placeholders/post-loop.php`
 - Parchea `brizy/.../Registry.php`
 - Activa Brizy + Brizy Pro si estaban off
-- Recompila páginas **4068** (quienes-somos), **5673** (distintivos), **2105** (sermones)
+- Recompila páginas **4068** (quienes-somos), **2105** (sermones), **5711** (articulos)
+- **5673** (distintivos): solo sincroniza meta de versión; no `savePost()` (ver `BITACORA.md`)
 
 ### Opción 2 — Solo FTP / Administrador de archivos
 
@@ -162,6 +164,9 @@ Si algo sale mal:
 | Archivo | Uso |
 |---------|-----|
 | `deploy/production/patch-brizy-ibvp.php` | Script todo-en-uno para producción |
+| `deploy/production/package-v1.4.ps1` | Empaqueta release local (sin subir) |
+| `deploy/production/upload-via-ftp.py` | Subida FTP (`--execute` cuando estés listo) |
+| `docs/DESPLIEGUE_PRODUCCION.md` | Guía completa despliegue v1.4 |
 | `deploy/aws/fix-brizy-pro-compat.sh` | Mismo parche en lab EC2 |
 | `deploy/aws/brizy-regen.php` | Recompilar páginas Brizy |
 | `deploy/aws/BRIZY_LAB.md` | Estado del lab |

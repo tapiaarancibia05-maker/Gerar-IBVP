@@ -72,6 +72,20 @@ docs/AUDITORIA_LAB_IBVP.md
 powershell -File deploy/aws/install-ibvp-mu-plugins.ps1 -LabIp "3.236.144.229"
 ```
 
+### Preparación producción (sin desplegar)
+
+Paquete **v1.4** listo para HostGator cuando se autorice el despliegue:
+
+| Recurso | Ubicación |
+|---------|-----------|
+| Guía completa | `docs/DESPLIEGUE_PRODUCCION.md` |
+| Paquete ZIP | `deploy/production/release-v1.4.zip` |
+| Checklist | `deploy/production/CHECKLIST.md` |
+| Script orquestador | `deploy/production/run-production-deploy.sh` |
+| FTP (simulación) | `python deploy/production/upload-via-ftp.py` |
+
+`patch-brizy-ibvp.php` actualizado: **no** recompila página 5673 con `savePost()`; incluye página 5711 (artículos).
+
 ---
 
 ## Sesión 2026-06-17 / 2026-06-18 — Release v1.3 (lab AWS)

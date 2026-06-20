@@ -27,6 +27,8 @@ wp-config.php
 wp-config-lab.php
 deploy/aws/created/
 deploy/wordpress/mu-plugins/ibvp-smtp-secrets.php
+deploy/production/release-v1.4/
+deploy/production/release-v1.4.zip
 error_log
 
 # Build / IDE

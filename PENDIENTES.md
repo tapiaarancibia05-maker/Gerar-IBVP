@@ -9,10 +9,10 @@
 
 | # | Prioridad | Tarea | Estado | Notas |
 |---|-----------|-------|--------|-------|
-| 1 | 🔴 Alta | **Aplicar parche Brizy en producción** | ⏸️ Pendiente | Lab OK — guía: `docs/FIX_BRIZY_PRODUCCION.md` — script: `deploy/production/patch-brizy-ibvp.php` |
+| 1 | 🔴 Alta | **Aplicar parche Brizy + mu-plugins v1.4 en producción** | 📦 Preparado | Paquete: `deploy/production/release-v1.4.zip` — guía: `docs/DESPLIEGUE_PRODUCCION.md` — **no desplegado aún** |
 | 2 | 🔴 Alta | Actualizar Brizy Pro (ZIP licencia) | ⏸️ Después del #1 | Fix definitivo; requiere descarga desde cuenta Brizy |
 
-**Al retomar producción:** backup → subir `patch-brizy-ibvp.php` → Terminal cPanel → verificar `/quienes-somos/` y `/distintivos/`.
+**Al desplegar:** backup FTP + MySQL → subir `release-v1.4` → Terminal: `bash run-production-deploy.sh` → checklist `deploy/production/CHECKLIST.md`
 
 ---
 
