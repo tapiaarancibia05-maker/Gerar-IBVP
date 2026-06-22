@@ -1,6 +1,6 @@
 # Auditoría completa — Lab IBVP
 
-**URL lab:** http://3.236.144.229/  
+**URL lab:** http://98.93.93.128/  
 **Fecha:** 2026-06-20  
 **Método:** script `deploy/aws/full-site-audit.py` + verificación manual de PDFs  
 **Reporte JSON:** `/tmp/ibvp-full-audit.json` en el servidor
@@ -152,9 +152,9 @@ El script revisó 95 enlaces internos. Estos patrones se ignoran o no afectan al
 
 ```powershell
 # Desde el repo Gerar
-scp -i deploy/aws/created/gerar-ibvp-lab.pem deploy/aws/full-site-audit.py ubuntu@3.236.144.229:/tmp/
-scp -i deploy/aws/created/gerar-ibvp-lab.pem deploy/aws/list-wp-slugs.php ubuntu@3.236.144.229:/tmp/
-ssh -i deploy/aws/created/gerar-ibvp-lab.pem ubuntu@3.236.144.229 "python3 /tmp/full-site-audit.py"
+scp -i deploy/aws/created/gerar-ibvp-lab.pem deploy/aws/full-site-audit.py ubuntu@98.93.93.128:/tmp/
+scp -i deploy/aws/created/gerar-ibvp-lab.pem deploy/aws/list-wp-slugs.php ubuntu@98.93.93.128:/tmp/
+ssh -i deploy/aws/created/gerar-ibvp-lab.pem ubuntu@98.93.93.128 "python3 /tmp/full-site-audit.py"
 ```
 
 ---
@@ -163,4 +163,4 @@ ssh -i deploy/aws/created/gerar-ibvp-lab.pem ubuntu@3.236.144.229 "python3 /tmp/
 
 - Auditoría producción (jun 2026): `docs/AUDITORIA_SITIO_IBVP.md`
 - Mu-plugins: `deploy/wordpress/mu-plugins/`
-- Deploy lab: `deploy/aws/install-ibvp-mu-plugins.ps1 -LabIp "3.236.144.229"`
+- Deploy lab: `deploy/aws/install-ibvp-mu-plugins.ps1` (lee `deploy/aws/LAB_IP`)

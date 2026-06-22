@@ -2,7 +2,11 @@
 # Instala el header IBVP en el lab (mu-plugin).
 set -euo pipefail
 
-LAB_IP="${1:-3.238.205.51}"
+LAB_IP="${1:-$(cat "$(dirname "$0")/LAB_IP" 2>/dev/null | tr -d '\r\n')}"
+if [ -z "$LAB_IP" ]; then
+  echo "Usage: $0 [lab-ip]  (or set deploy/aws/LAB_IP)"
+  exit 1
+fi
 KEY="${2:-deploy/aws/created/gerar-ibvp-lab.pem}"
 REMOTE="ubuntu@${LAB_IP}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"

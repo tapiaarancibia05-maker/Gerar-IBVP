@@ -2,8 +2,8 @@
 
 > **Dominio:** https://iglesiabiblicadevalparaiso.org  
 > **Ruta WordPress:** `/home4/iglesi22/public_html/`  
-> **Estado:** paquete preparado en `deploy/production/release-v1.4/` — **no desplegado aún**  
-> **Referencia lab validado:** http://3.236.144.229/ (tag Git `v1.4`)
+> **Estado:** **desplegado** en producción (2026-06-20) — paquete en `deploy/production/release-v1.4/`  
+> **Referencia lab validado:** http://98.93.93.128/ (tag Git `v1.4`)
 
 ---
 

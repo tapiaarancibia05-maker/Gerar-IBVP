@@ -5,13 +5,13 @@
  */
 $wpRoot = __DIR__;
 if (!is_file($wpRoot . '/wp-load.php')) {
-	fwrite(STDERR, "Ejecutar desde la raíz de WordPress.\n");
+	echo "Ejecutar desde la raíz de WordPress.\n";
 	exit(1);
 }
 require $wpRoot . '/wp-load.php';
 
 if (!class_exists('Brizy_Editor_Forms_FormManager')) {
-	fwrite(STDERR, "Brizy no está disponible.\n");
+	echo "Brizy no está disponible.\n";
 	exit(1);
 }
 

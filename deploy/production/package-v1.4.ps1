@@ -61,7 +61,7 @@ $manifest = @"
 IBVP Production Release v1.4
 Generated: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
 Git tag reference: v1.4
-Lab validated: http://3.236.144.229/
+Lab validated: http://98.93.93.128/
 
 MU-PLUGINS (destino: wp-content/mu-plugins/)
 $(($muFiles | ForEach-Object { "  - $_" }) -join "`n")

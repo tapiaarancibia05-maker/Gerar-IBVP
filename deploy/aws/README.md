@@ -7,10 +7,33 @@ Ambiente de prueba aislado (cuenta estudiante `cristian`, región `us-east-1`) p
 | Recurso | Valor |
 |---------|-------|
 | EC2 | `i-0bc088849c36284cf` (`t3.small`, Ubuntu 24.04) |
-| IP pública | **http://3.236.144.229** (cambia al reiniciar EC2; ver `created/compute-us-east-1.json`) |
+| IP pública | **http://98.93.93.128** (cambia al reiniciar EC2; **IP canónica:** `deploy/aws/LAB_IP`) |
 | Security group | `sg-0ef053762d0ab095a` (22, 80, 443) |
 | Key pair | `gerar-ibvp-lab` → `created/gerar-ibvp-lab.pem` |
 | Metadata | `created/compute-us-east-1.json` |
+
+## IP del lab (importante)
+
+Tras **apagar/encender** la EC2 la IP pública cambia. La IP actual del proyecto está en:
+
+```
+deploy/aws/LAB_IP          → 98.93.93.128
+```
+
+**URL del sitio:** http://98.93.93.128/
+
+Si reiniciaste la instancia:
+
+```powershell
+# 1) Actualizar LAB_IP (consulta AWS y guarda el archivo)
+powershell -File deploy/aws/get-lab-ip.ps1
+
+# 2) En el servidor, ajustar WordPress
+scp -i deploy/aws/created/gerar-ibvp-lab.pem deploy/aws/fix-lab-site-url.sh ubuntu@<NUEVA_IP>:/tmp/
+ssh -i deploy/aws/created/gerar-ibvp-lab.pem ubuntu@<NUEVA_IP> "bash /tmp/fix-lab-site-url.sh <NUEVA_IP>"
+```
+
+Los scripts `install-ibvp-mu-plugins.ps1`, `install-ibvp-header.ps1` e `install-ibvp-smtp.ps1` leen `LAB_IP` por defecto.
 
 ## Stack en el servidor
 
@@ -34,7 +57,7 @@ powershell -ExecutionPolicy Bypass -File .\deploy-wordpress-lab.ps1
 ## SSH
 
 ```bash
-ssh -i deploy/aws/created/gerar-ibvp-lab.pem ubuntu@3.236.144.229
+ssh -i deploy/aws/created/gerar-ibvp-lab.pem ubuntu@98.93.93.128
 ```
 
 ### Tras apagar/encender EC2

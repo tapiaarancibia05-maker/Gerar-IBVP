@@ -13,8 +13,16 @@ if (!defined('ABSPATH')) {
 final class IBVP_SMTP_Mail {
 
 	public static function boot(): void {
+		self::load_secrets();
 		add_action('phpmailer_init', [self::class, 'configure_phpmailer']);
 		add_action('wp_mail_failed', [self::class, 'log_failure']);
+	}
+
+	private static function load_secrets(): void {
+		$secrets = ABSPATH . 'wp-content/mu-plugins/ibvp-smtp-secrets.php';
+		if (is_readable($secrets)) {
+			require_once $secrets;
+		}
 	}
 
 	public static function configure_phpmailer($phpmailer): void {
@@ -30,6 +38,14 @@ final class IBVP_SMTP_Mail {
 		$phpmailer->SMTPAuth = true;
 		$phpmailer->Username = $config['user'];
 		$phpmailer->Password = $config['pass'];
+		$phpmailer->SMTPAutoTLS = ($config['secure'] === 'tls');
+		$phpmailer->SMTPOptions = [
+			'ssl' => [
+				'verify_peer' => false,
+				'verify_peer_name' => false,
+				'allow_self_signed' => true,
+			],
+		];
 		$phpmailer->setFrom($config['from'], $config['from_name'], false);
 	}
 
@@ -45,7 +61,7 @@ final class IBVP_SMTP_Mail {
 	private static function config(): ?array {
 		$secrets = ABSPATH . 'wp-content/mu-plugins/ibvp-smtp-secrets.php';
 		if (is_readable($secrets)) {
-			require $secrets;
+			require_once $secrets;
 		}
 
 		$user = defined('IBVP_SMTP_USER') ? (string) IBVP_SMTP_USER : '';

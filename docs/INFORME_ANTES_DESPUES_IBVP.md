@@ -3,7 +3,7 @@
 **Proyecto:** Gerar — Iglesia Bíblica de Valparaíso  
 **Elaborado:** 2026-06-03  
 **Referencias:** `AUDITORIA_SITIO_IBVP.md` (antes), `AUDITORIA_LAB_IBVP.md` + validaciones v1.4 (después)  
-**Entorno validado:** Lab AWS http://3.236.144.229/ (tag Git `v1.4`)  
+**Entorno validado:** Lab AWS http://98.93.93.128/ (tag Git `v1.4`; IP en `deploy/aws/LAB_IP`)  
 **Producción:** https://iglesiabiblicadevalparaiso.org/ — **aún sin desplegar** los arreglos v1.4
 
 ---
@@ -155,7 +155,7 @@ El sitio en **producción (junio 2026)** estaba **parcialmente inutilizable**: s
 
 | Recurso | Detalle |
 |---------|---------|
-| Lab EC2 | `i-0bc088849c36284cf` — http://3.236.144.229/ |
+| Lab EC2 | `i-0bc088849c36284cf` — http://98.93.93.128/ |
 | Backup BD lab | `backups/lab-gerar_wp-2026-06-03.sql` (~72 MB, local) |
 | Git | Tag `v1.4`, commit producción prep `7dc3460` |
 | Paquete producción | `deploy/production/release-v1.4.zip` (listo, no subido) |

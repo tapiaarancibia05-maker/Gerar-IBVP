@@ -8,9 +8,13 @@
  *
  * Eliminar este archivo después de ejecutarlo.
  */
-if (PHP_SAPI !== 'cli') {
+if (PHP_SAPI !== 'cli' && !defined('IBVP_WEB_DEPLOY')) {
 	http_response_code(403);
 	exit('CLI only');
+}
+
+if (!defined('STDERR')) {
+	define('STDERR', fopen('php://output', 'w'));
 }
 
 $wpRoot = __DIR__;
@@ -122,10 +126,72 @@ PHP;
 PHP;
 
 	if (strpos($src, $old) === false) {
-		fwrite(STDERR, "Registry.php tiene formato distinto al esperado. Edita manualmente o sube el archivo del backup parcheado.\n");
-		return false;
+		$old_prod = <<<'PHP'
+    /**
+     * @var array <string, callable> List of placeholder class names and their factories
+     */
+    private $placeholderCallbacks = [];
+    private $placeholderInstanceCache = [];
+
+    /**
+     * @param PlaceholderInterface $instance
+     * @param string $label
+     * @param string $placeholderName
+     * @param string $groupName
+     *
+     * @return mixed|void
+     * @deprecated
+     */
+    public function registerPlaceholder(PlaceholderInterface $instance)
+    {
+        $this->registerPlaceholderName($instance->getPlaceholder(), function () use ($instance) {
+            return $instance;
+        });
+    }
+PHP;
+
+		$replacement_prod = <<<'PHP'
+    /**
+     * @var array <string, callable> List of placeholder class names and their factories
+     */
+    private $placeholderCallbacks = [];
+    private $placeholderInstanceCache = [];
+    /** @var PlaceholderInterface[] */
+    private $wildcardPlaceholders = [];
+
+    /**
+     * @param PlaceholderInterface $instance
+     * @param string $label
+     * @param string $placeholderName
+     * @param string $groupName
+     *
+     * @return mixed|void
+     * @deprecated
+     */
+    public function registerPlaceholder(PlaceholderInterface $instance)
+    {
+        $name = $instance->getPlaceholder();
+        if (!is_string($name) || $name === '') {
+            if (method_exists($instance, 'support')) {
+                $this->wildcardPlaceholders[] = $instance;
+            }
+            return;
+        }
+        $this->registerPlaceholderName($name, function () use ($instance) {
+            return $instance;
+        });
+    }
+PHP;
+
+		if (strpos($src, $old_prod) !== false) {
+			$src = str_replace($old_prod, $replacement_prod, $src);
+		} else {
+			fwrite(STDERR, "Registry.php tiene formato distinto al esperado. Edita manualmente o sube el archivo del backup parcheado.\n");
+			return false;
+		}
+	} else {
+		$src = str_replace($old, $replacement, $src);
 	}
-	$src = str_replace($old, $replacement, $src);
 
 	$old2 = <<<'PHP'
         if (isset($this->placeholderCallbacks[$aname])) {

@@ -15,7 +15,7 @@ Brizy 2.7 cambió APIs internas; Pro 2.4.36 no las usa bien → **HTTP 500** o, 
 
 1. **Backup completo** (archivos + base de datos) — ver `backups/README.md`
 2. **Ventana de mantenimiento** corta (5–15 min) si es posible
-3. Confirmar que el lab sigue OK: http://3.236.144.229/quienes-somos/
+3. Confirmar que el lab sigue OK: http://98.93.93.128/quienes-somos/
 4. Paquete v1.4 preparado: `docs/DESPLIEGUE_PRODUCCION.md` y `deploy/production/release-v1.4.zip`
 
 ## Estrategia recomendada (dos fases)

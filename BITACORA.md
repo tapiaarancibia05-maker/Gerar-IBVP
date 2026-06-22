@@ -1,7 +1,7 @@
 # Bitácora — Proyecto Gerar (IBVP)
 
 > **Sitio:** Iglesia Bíblica de Valparaíso  
-> **Lab AWS:** http://3.236.144.229/  
+> **Lab AWS:** http://98.93.93.128/ (ver `deploy/aws/LAB_IP`)  
 > **Repo:** https://github.com/critapiaa-beep/Gerar-IBVP  
 > **Relacionado:** `PENDIENTES.md`, `docs/FIX_BRIZY_PRODUCCION.md`
 
@@ -69,19 +69,38 @@ docs/AUDITORIA_LAB_IBVP.md
 | Git | tag `v1.4` en `origin/main` |
 
 ```powershell
-powershell -File deploy/aws/install-ibvp-mu-plugins.ps1 -LabIp "3.236.144.229"
+powershell -File deploy/aws/install-ibvp-mu-plugins.ps1 -LabIp "98.93.93.128"
 ```
 
-### Preparación producción (sin desplegar)
-
-Paquete **v1.4** listo para HostGator cuando se autorice el despliegue:
+### Preparación producción → **desplegado 2026-06-20**
 
 | Recurso | Ubicación |
 |---------|-----------|
 | Guía completa | `docs/DESPLIEGUE_PRODUCCION.md` |
 | Paquete ZIP | `deploy/production/release-v1.4.zip` |
-| Checklist | `deploy/production/CHECKLIST.md` |
-| Script orquestador | `deploy/production/run-production-deploy.sh` |
+| Deploy web (sin SSH) | `deploy/production/run-web-deploy.py` |
+| Registry parcheado | `deploy/production/Registry.php.patched` |
+
+**Producción:** https://iglesiabiblicadevalparaiso.org/ — mu-plugins v1.4 + parche Brizy aplicados. Scripts temporales eliminados del servidor.
+
+---
+
+## Sesión 2026-06-20 — Despliegue producción v1.4 (HostGator)
+
+### Resumen
+
+Despliegue a `iglesiabiblicadevalparaiso.org`: subida FTP de 6 mu-plugins + assets, parche `Registry.php` (formato HostGator distinto al lab), parche Brizy Pro, formularios CONTACTAR, shortcodes, symlinks PDF. HostGator **sin SSH** → orquestador web one-shot (`ibvp-web-orchestrator.php`, autolimpieza).
+
+| Paso | Resultado |
+|------|-----------|
+| FTP mu-plugins | 6 PHP + `ibvp-site-header/` |
+| Registry.php | Subido pre-parcheado (patch automático falló por formato) |
+| Parche Brizy | Pro main/loop ya parcheados; recompilación páginas 4068, 2105, 5711 |
+| `/distintivos/` (5673) | Sin `savePost()` — correcciones runtime mu-plugins |
+| Verificación HTTP | `/`, `/quienes-somos/`, `/distintivos/`, `/articulos/`, `/sermones/` → **200** |
+| Scripts temporales | Eliminados del servidor |
+
+### Preparación producción (histórico v1.4)
 | FTP (simulación) | `python deploy/production/upload-via-ftp.py` |
 
 `patch-brizy-ibvp.php` actualizado: **no** recompila página 5673 con `savePost()`; incluye página 5711 (artículos).

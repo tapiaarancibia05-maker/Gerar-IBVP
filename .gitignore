@@ -14,6 +14,7 @@ secrets.json
 credentials.json
 credentials.local.json
 backups/cpanel-api-response.json
+backups/ibvp-formularios-mail-password.txt
 
 # Backup completo WordPress (solo local; no subir a GitHub)
 backups/*-wordpress/

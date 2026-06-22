@@ -1,7 +1,8 @@
 # Pendientes — Gerar (IBVP)
 
-> **Última actualización:** 2026-06-03 (release v1.4)  
-> **Lab activo:** http://3.236.144.229/
+> **Última actualización:** 2026-06-20 (despliegue producción v1.4)  
+> **Lab activo:** http://98.93.93.128/  
+> **Producción:** https://iglesiabiblicadevalparaiso.org/ (v1.4 desplegado)
 
 ---
 
@@ -9,10 +10,10 @@
 
 | # | Prioridad | Tarea | Estado | Notas |
 |---|-----------|-------|--------|-------|
-| 1 | 🔴 Alta | **Aplicar parche Brizy + mu-plugins v1.4 en producción** | 📦 Preparado | Paquete: `deploy/production/release-v1.4.zip` — guía: `docs/DESPLIEGUE_PRODUCCION.md` — **no desplegado aún** |
+| 1 | 🔴 Alta | **Aplicar parche Brizy + mu-plugins v1.4 en producción** | ✅ Hecho 2026-06-20 | FTP + deploy web (`run-web-deploy.py`); SSH no disponible en HostGator |
 | 2 | 🔴 Alta | Actualizar Brizy Pro (ZIP licencia) | ⏸️ Después del #1 | Fix definitivo; requiere descarga desde cuenta Brizy |
 
-**Al desplegar:** backup FTP + MySQL → subir `release-v1.4` → Terminal: `bash run-production-deploy.sh` → checklist `deploy/production/CHECKLIST.md`
+**Al desplegar:** backup FTP + MySQL → subir `release-v1.4` → deploy web o Terminal → checklist `deploy/production/CHECKLIST.md`
 
 ---
 
@@ -20,7 +21,7 @@
 
 | # | Prioridad | Tarea | Estado |
 |---|-----------|-------|--------|
-| 3 | 🔴 Alta | **Configurar envío del formulario CONTACTAR** (`/distintivos/`) | [ ] |
+| 3 | 🔴 Alta | **Configurar envío del formulario CONTACTAR** (`/distintivos/`) | ✅ Hecho 2026-06-20 | SMTP HostGator `formularios@` → `iglesiabiblicavalpo@gmail.com` |
 | 4 | 🟡 Media | Decidir estrategia largo plazo: mantener WP / sitio nuevo | [ ] |
 | 5 | 🟡 Media | Recopilar URLs redes (YouTube, Facebook, Instagram) | [ ] |
 | 6 | 🟡 Media | Exportar contenido de páginas caídas (backup o WXR) | [ ] |

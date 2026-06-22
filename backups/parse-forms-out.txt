@@ -1,0 +1,10 @@
+﻿python :   File "C:\Users\tapia\Documentos\Gerar\scripts\parse-lab-dump-forms2.py", line 21
+En C:\Users\tapia\AppData\Local\Temp\ps-script-25a58cb9-4326-484e-8176-690e66b15ff3.ps1: 87 Carácter: 39
++ ... cumentos\Gerar"; python scripts/parse-lab-dump-forms2.py 2>&1 | Out-F ...
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  File "C:\User...s2.py", line 21:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    targets = set(re.findall(r"emailTo\\?";?,?\\?"?([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+)", text))
+                                          ^
+SyntaxError: invalid syntax

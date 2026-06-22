@@ -22,9 +22,9 @@ if (!defined('ABSPATH')) {
 
 final class IBVP_Contact_Forms {
 
-	private const EMAIL_TO = 'tapia.arancibia05@gmail.com';
-
 	private const EMAIL_SUBJECT = 'Nuevo contacto desde iglesiabiblicadevalparaiso.org';
+
+	private const DEFAULT_EMAIL_TO = 'iglesiabiblicavalpo@gmail.com';
 
 	private const ASSETS_VERSION = '1.2.1';
 
@@ -48,6 +48,8 @@ final class IBVP_Contact_Forms {
 
 	public static function boot(): void {
 
+		self::load_secrets();
+
 		add_action('init', [self::class, 'ensure_forms_registered'], 25);
 
 		add_action('wp_enqueue_scripts', [self::class, 'enqueue_assets']);
@@ -63,6 +65,36 @@ final class IBVP_Contact_Forms {
 		add_filter('brizy_form_email_to', [self::class, 'email_to'], 10, 3);
 
 		add_filter('brizy_form_email_subject', [self::class, 'email_subject'], 10, 3);
+
+	}
+
+
+
+	private static function load_secrets(): void {
+
+		$secrets = ABSPATH . 'wp-content/mu-plugins/ibvp-smtp-secrets.php';
+
+		if (is_readable($secrets)) {
+
+			require_once $secrets;
+
+		}
+
+	}
+
+
+
+	private static function destination_email(): string {
+
+		if (defined('IBVP_CONTACT_EMAIL_TO') && is_string(IBVP_CONTACT_EMAIL_TO) && IBVP_CONTACT_EMAIL_TO !== '') {
+
+			return IBVP_CONTACT_EMAIL_TO;
+
+		}
+
+
+
+		return self::DEFAULT_EMAIL_TO;
 
 	}
 
@@ -287,7 +319,7 @@ final class IBVP_Contact_Forms {
 
 			$integration->setCompleted(true);
 
-			$integration->setEmailTo(self::EMAIL_TO);
+			$integration->setEmailTo(self::destination_email());
 
 
 
@@ -339,7 +371,7 @@ final class IBVP_Contact_Forms {
 
 		if ($form && self::is_contact_form($form)) {
 
-			return self::EMAIL_TO;
+			return self::destination_email();
 
 		}
 
@@ -657,7 +689,7 @@ final class IBVP_Contact_Forms {
 
 
 
-			if ($integration->isCompleted() && $integration->getEmailTo() === self::EMAIL_TO) {
+			if ($integration->isCompleted() && $integration->getEmailTo() === self::destination_email()) {
 
 				return true;
 
@@ -691,7 +723,7 @@ final class IBVP_Contact_Forms {
 
 					'completed' => true,
 
-					'emailTo' => self::EMAIL_TO,
+					'emailTo' => self::destination_email(),
 
 					'subject' => self::EMAIL_SUBJECT,
 

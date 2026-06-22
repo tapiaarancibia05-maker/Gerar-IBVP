@@ -4,7 +4,7 @@ Marcar cada ítem el día del despliegue. **No ejecutar hasta completar la secci
 
 ## Antes (día anterior o mismo día temprano)
 
-- [ ] Lab OK: http://3.236.144.229/distintivos/ y /articulos/ y /sermones/
+- [ ] Lab OK: http://98.93.93.128/distintivos/ y /articulos/ y /sermones/
 - [ ] Paquete generado: `deploy/production/release-v1.4.zip`
 - [ ] Backup FTP producción descargado
 - [ ] Backup MySQL producción exportado

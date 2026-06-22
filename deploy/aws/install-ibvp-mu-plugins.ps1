@@ -1,10 +1,13 @@
 param(
-    [string]$LabIp = "3.238.205.51",
+    [string]$LabIp = "",
     [string]$KeyPath = "deploy/aws/created/gerar-ibvp-lab.pem"
 )
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+if (-not $LabIp) {
+    $LabIp = (Get-Content (Join-Path $PSScriptRoot "LAB_IP") -Raw).Trim()
+}
 $Key = Join-Path $Root $KeyPath
 $Remote = "ubuntu@$LabIp"
 $Mu = Join-Path $Root "deploy/wordpress/mu-plugins"

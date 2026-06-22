@@ -17,7 +17,7 @@ $form_ids = [
 	'vDng_kiS1W1F',
 ];
 
-$email_to = 'tapia.arancibia05@gmail.com';
+$email_to = 'iglesiabiblicavalpo@gmail.com';
 $subject = 'Nuevo contacto desde iglesiabiblicadevalparaiso.org';
 
 $project = Brizy_Editor_Project::get();
